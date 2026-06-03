@@ -3,9 +3,10 @@
 # Ignore bundler config.
 /.bundle
 
-# Ignore all environment files.
-/.env*
-!/.env.example
+# Ignore real-value env overrides, but keep the committed .env, which holds
+# only 1Password op:// references (resolved at runtime by `op run`).
+/.env*.local
+/.env.local
 
 # Ignore all logfiles and tempfiles.
 /log/*

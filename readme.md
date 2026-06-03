@@ -41,25 +41,26 @@ bundle install
 bin/rails db:prepare
 ```
 
-Set your API key (a standard `sk-ant-...` key — not a Claude Code OAuth token):
+### Secrets (1Password)
 
-```bash
-export ANTHROPIC_API_KEY="sk-ant-..."
-```
-
-Optionally pick a cheaper/faster model (defaults to `claude-opus-4-8`):
-
-```bash
-export ANTHROPIC_MODEL="claude-haiku-4-5"
-```
+The Anthropic API key lives in 1Password and is injected at runtime by the
+[1Password CLI](https://developer.1password.com/docs/cli/) (`op`) — no secret is
+ever written to disk. The committed [`.env`](.env) file holds only 1Password
+secret *references* (e.g. `op://Employee/API_KEY/ANTHROPIC`), not the key itself.
 
 ## Run
 
+Start the app through `op run`, which resolves the references and passes the
+real values into the process environment only:
+
 ```bash
-bin/dev          # or: bin/rails server
+op run --env-file=.env -- bin/dev
 ```
 
 Then open <http://localhost:3000>.
+
+To override a value locally without 1Password (e.g. a throwaway key), put it in
+`.env.local` — that file is gitignored.
 
 ## Configuration
 
