@@ -54,10 +54,17 @@ Start the app through `op run`, which resolves the references and passes the
 real values into the process environment only:
 
 ```bash
-op run --env-file=.env -- bin/dev
+env -u ANTHROPIC_API_KEY op run --env-file=.env -- bin/dev
 ```
 
 Then open <http://localhost:3000>.
+
+> **Why `env -u ANTHROPIC_API_KEY`?** `op run` will *not* override an
+> environment variable that is already set. Some shells (e.g. terminals spawned
+> by an IDE) inherit a stale `ANTHROPIC_API_KEY` that would shadow the 1Password
+> reference and cause `401 invalid x-api-key`. `env -u` strips it so `op run`
+> always injects the value from `.env`. Plain `op run --env-file=.env -- bin/dev`
+> is fine in any shell that doesn't already export the variable.
 
 To override a value locally without 1Password (e.g. a throwaway key), put it in
 `.env.local` — that file is gitignored.

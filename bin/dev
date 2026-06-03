@@ -13,4 +13,8 @@ export PORT="${PORT:-3000}"
 export RUBY_DEBUG_OPEN="true"
 export RUBY_DEBUG_LAZY="true"
 
-exec foreman start -f Procfile.dev "$@"
+# Do NOT let foreman auto-load .env: this project's .env holds 1Password
+# op:// references that are resolved by `op run` before foreman starts.
+# Foreman re-reading .env would overwrite the resolved key with the raw
+# reference string, breaking ANTHROPIC_API_KEY. `-e /dev/null` disables it.
+exec foreman start -f Procfile.dev -e /dev/null "$@"
