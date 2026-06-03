@@ -1,0 +1,27 @@
+.env
+  s_18f96128a8a6db::t_44a7e212e328e1 1-8
+.gitignore
+  s_18f96128a8a6db::t_e0120adad4cdc7 6-9
+config/deploy.yml
+  s_18f96128a8a6db::t_3efb2f33b23ce5 38,40-42
+.kamal/secrets
+  s_18f96128a8a6db::t_8e5549056327f3 18-22
+readme.md
+  s_18f96128a8a6db::t_7ee2d766236a06 44,46-49,53-55,57,62-63
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.5.2",
+  "base_commit_sha": "9e5d992e1a0643a03734a5d7667d89041f6abf69",
+  "prompts": {},
+  "sessions": {
+    "s_18f96128a8a6db": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "366537d4-809b-464e-ac34-a2d855426b02",
+        "model": "claude-opus-4-8"
+      },
+      "human_author": "Elson Otake <elsonotake@yahoo.com.br>"
+    }
+  }
+}
