@@ -1,0 +1,28 @@
+readme.md
+  s_18f96128a8a6db::t_af0186575bce39 57,62-67
+bin/dev
+  s_18f96128a8a6db::t_707c6b2e491704 16-20
+.env
+  h_da978aeed56e72 7
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.5.2",
+  "base_commit_sha": "b66044d31ad441e5a6ec52e18d4e3d8b2681aa09",
+  "prompts": {},
+  "humans": {
+    "h_da978aeed56e72": {
+      "author": "Elson Otake <elsonotake@yahoo.com.br>"
+    }
+  },
+  "sessions": {
+    "s_18f96128a8a6db": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "366537d4-809b-464e-ac34-a2d855426b02",
+        "model": "claude-opus-4-8"
+      },
+      "human_author": "Elson Otake <elsonotake@yahoo.com.br>"
+    }
+  }
+}
