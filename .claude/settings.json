@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(rails -v)",
+      "Bash(bundle -v)",
+      "Skill(claude-api)",
+      "Skill(claude-api:*)",
+      "Bash(rails new *)",
+      "Bash(bundle install *)",
+      "Bash(bin/rails generate *)",
+      "Bash(bin/rails db:migrate)",
+      "Bash(bin/rails runner ' *)",
+      "Bash(bin/rails server *)",
+      "Bash(curl -s http://localhost:3009/ -o /tmp/root.html -w \"HTTP %{http_code}\\\\n\")",
+      "Bash(git init *)"
+    ]
+  }
+}

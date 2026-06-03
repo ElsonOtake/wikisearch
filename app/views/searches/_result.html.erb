@@ -1,0 +1,31 @@
+<article class="rounded-lg bg-white border border-gray-200 shadow-sm">
+  <header class="px-6 py-4 border-b border-gray-100">
+    <h2 class="text-lg font-semibold"><%= search.query %></h2>
+    <p class="text-xs text-gray-500 mt-1">
+      Searched <%= search.created_at.strftime("%B %-d, %Y at %-l:%M %p") %>
+    </p>
+  </header>
+
+  <div class="px-6 py-5">
+    <div class="prose max-w-none whitespace-pre-wrap leading-relaxed text-gray-800">
+      <%= search.result.presence || "No answer was returned." %>
+    </div>
+  </div>
+
+  <% if search.sources_list.any? %>
+    <footer class="px-6 py-4 border-t border-gray-100 bg-gray-50 rounded-b-lg">
+      <h3 class="text-xs font-semibold uppercase tracking-wide text-gray-500 mb-2">
+        Wikipedia sources
+      </h3>
+      <ul class="space-y-1">
+        <% search.sources_list.each do |source| %>
+          <li>
+            <%= link_to source["title"], source["url"],
+                  target: "_blank", rel: "noopener",
+                  class: "text-blue-600 hover:underline text-sm" %>
+          </li>
+        <% end %>
+      </ul>
+    </footer>
+  <% end %>
+</article>
